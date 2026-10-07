@@ -11,12 +11,16 @@ public class ParkingSpot {
     private Vehicle vehicle;
     private ParkingFloor parkingFloor;
 
-    public ParkingSpot(Long id, int spotNumber, VehicleType vehicleType, Vehicle vehicle, ParkingFloor parkingFloor) {
+    public ParkingSpot(Long id, int spotNumber, VehicleType vehicleType) {
         this.id = id;
         this.spotNumber = spotNumber;
         this.vehicleType = vehicleType;
         this.parkingSpotStatus = ParkingSpotStatus.AVAILABLE;
-        this.vehicle = vehicle;
+        this.vehicle = null;
+        this.parkingFloor = null;
+    }
+
+    public void setParkingFloor(ParkingFloor parkingFloor) {
         this.parkingFloor = parkingFloor;
     }
 
@@ -42,5 +46,15 @@ public class ParkingSpot {
 
     public ParkingFloor getParkingFloor() {
         return parkingFloor;
+    }
+
+    public void assignVehicle(Vehicle vehicle){
+        this.vehicle = vehicle;
+        this.parkingSpotStatus = ParkingSpotStatus.OCCUPIED;
+    }
+
+    public void freeSpot(){
+        this.vehicle = null;
+        this.parkingSpotStatus = ParkingSpotStatus.AVAILABLE;
     }
 }

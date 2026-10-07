@@ -7,5 +7,5 @@ import LLD3.ParkingLot.models.ParkingSpot;
 import java.util.List;
 
 public interface SpotAllotmentStrategy {
-    public ParkingSpot allotSpot(VehicleType vehicleType, List<ParkingFloor> floors);
+    public ParkingSpot findSpot(VehicleType vehicleType, List<ParkingFloor> floors);
 }

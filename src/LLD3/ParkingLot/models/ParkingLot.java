@@ -14,12 +14,49 @@ public class ParkingLot {
     private Long id;
     private String name;
     private String address;
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public List<ParkingFloor> getParkingFloorList() {
+        return parkingFloorList;
+    }
+
+    public List<Gate> getGates() {
+        return gates;
+    }
+
+    public List<VehicleType> getAllowedVehicleType() {
+        return allowedVehicleType;
+    }
+
+    public ParkingLotStatus getParkingLotStatus() {
+        return parkingLotStatus;
+    }
+
     private List<ParkingFloor> parkingFloorList;
     private List<Gate> gates;
     private List<VehicleType> allowedVehicleType;
     private ParkingLotStatus parkingLotStatus;
     private SpotAllotmentStrategy spotAllotmentStrategy;
     private FeeCalculationStrategy feeCalculationStrategy;
+
+    public SpotAllotmentStrategy getSpotAllotmentStrategy() {
+        return spotAllotmentStrategy;
+    }
+
+    public FeeCalculationStrategy getFeeCalculationStrategy() {
+        return feeCalculationStrategy;
+    }
 
     private ParkingLot(Builder builder) {
         this.id = builder.id;
@@ -32,7 +69,7 @@ public class ParkingLot {
         this.spotAllotmentStrategy = builder.spotAllotmentStrategy;
         this.feeCalculationStrategy = builder.feeCalculationStrategy;
     }
-    public Builder getBuilder(){
+    public static Builder getBuilder(){
         return new Builder();
     }
 
@@ -129,11 +166,9 @@ public class ParkingLot {
         public void validate() throws InvalidParkingLotException {
             if(parkingFloorList.isEmpty()){
                 throw new InvalidParkingLotException("Parking Lot must have at least one floor");
-
             }
             if(allowedVehicleType.isEmpty()){
                 throw new InvalidParkingLotException("Parking Lot must have at least one vehicle type allowed");
-
             }
             //TODO: check if at least there is one spot added in each floor
             boolean hasEntryGate = gates.stream().anyMatch(g -> g.getGateType() == GateType.ENTRY);
