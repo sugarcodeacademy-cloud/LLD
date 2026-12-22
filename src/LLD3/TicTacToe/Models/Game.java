@@ -189,13 +189,12 @@ public class Game {
 
             Set playersSymbolSet = new HashSet();
             for(Player player: players) {
-            Char usedSymbol= player.getsymbol().getCharacter();
-            if(!playersSymbolSet.add(usedSymbol)){
-                throw  new Exception("Symbol already used by another player");
-                //updated code
+                Char usedSymbol= player.getsymbol().getCharacter();
+                if(!playersSymbolSet.add(usedSymbol)){
+                    throw  new Exception("Symbol already used by another player");
+                    //updated code
+                }
             }
-            }
-
             //validate at most one bot
             int botCount = 0;
             for(Player player: players){
